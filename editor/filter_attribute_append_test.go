@@ -29,6 +29,13 @@ a1 = v1
 `,
 		},
 		{
+			name:    "top level attribute already exists (error)",
+			src:     "a0 = v0\n",
+			address: "a0",
+			value:   "v1",
+			ok:      false,
+		},
+		{
 			name: "attribute in block",
 			src: `
 a0 = v0
