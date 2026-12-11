@@ -50,9 +50,9 @@ func (f *AttributeAppendFilter) Filter(inFile *hclwrite.File) (*hclwrite.File, e
 
 		// Use first matching one.
 		body = blocks[0].Body()
-		if body.GetAttribute(attrName) != nil {
-			return nil, fmt.Errorf("attribute already exists: %s", f.address)
-		}
+	}
+	if body.GetAttribute(attrName) != nil {
+		return nil, fmt.Errorf("attribute already exists: %s", f.address)
 	}
 
 	// To delegate expression parsing to the hclwrite parser,
