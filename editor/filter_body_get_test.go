@@ -29,6 +29,28 @@ b2 l1 {
 `,
 		},
 		{
+			name: "last attribute has an inline comment",
+			src: `client {
+  meta {
+    first = 1
+    other = 2 # keep this
+  }
+}
+`,
+			address: "client.meta",
+			ok:      true,
+			want: `first = 1
+other = 2 # keep this
+`,
+		},
+		{
+			name:    "single line body",
+			src:     "block { key = 42 }\n",
+			address: "block",
+			ok:      true,
+			want:    "key = 42",
+		},
+		{
 			name: "no match",
 			src: `
 a0 = v0

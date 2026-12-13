@@ -58,19 +58,13 @@ func trimLeadingNewLine(tokens hclwrite.Tokens) hclwrite.Tokens {
 func trimTrailingDuplicatedNewLine(tokens hclwrite.Tokens) hclwrite.Tokens {
 	end := len(tokens)
 	var eof *hclwrite.Token
-	for ; end > 1; end-- {
-		if tokens[end-1].Type == hclsyntax.TokenEOF {
-			// skip EOF
-			eof = tokens[end-1]
-			if tokens[end-2].Type != hclsyntax.TokenNewline {
-				break
-			}
-			continue
-		}
-		if tokens[end-1].Type == hclsyntax.TokenNewline &&
-			tokens[end-2].Type != hclsyntax.TokenNewline {
-			break
-		}
+	if end > 0 && tokens[end-1].Type == hclsyntax.TokenEOF {
+		eof = tokens[end-1]
+		end--
+	}
+	for end > 1 && tokens[end-1].Type == hclsyntax.TokenNewline &&
+		tokens[end-2].Type == hclsyntax.TokenNewline {
+		end--
 	}
 
 	ret := tokens[:end]
